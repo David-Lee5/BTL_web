@@ -1,0 +1,475 @@
+
+:root {
+    --header-bg-color: #B08968; 
+    --text-color: #FFFFFF;
+    --logo-color: #FFFFFF;
+    --logo-accent-color: #D6C1E0; 
+    --cart-count-bg: #E74C3C; 
+    --hero-text-color: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif; 
+}
+
+.container {
+    width: 90%;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+
+
+header {
+    background-color: var(--header-bg-color);
+    height: 100px; 
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+
+.logo {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: var(--logo-color);
+}
+
+.logo-accent {
+    color: var(--logo-accent-color);
+}
+
+
+.navbar {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    margin-right: 40px; 
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1em;
+    opacity: 0.8; 
+    transition: opacity 0.3s;
+}
+
+.nav-links a:hover, .nav-links a:active {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+
+.cart-icon {
+    position: relative;
+    font-size: 1.8em;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    background-color: var(--cart-count-bg);
+    color: var(--text-color);
+    border-radius: 50%;
+    padding: 1px 6px;
+    font-size: 0.5em; 
+    font-weight: bold;
+    line-height: 1.2;
+    z-index: 10;
+}
+
+#hero-banner {
+    background-image: url('URL_CỦA_HÌNH_ẢNH_TRÀ_CỦA_BẠN'); 
+    background-color: #D3B9A6; /* Màu nền (Nếu ảnh không tải được) */
+    background-size: cover;
+    background-position: center;
+    height: 90vh; /* Chiều cao lớn, chiếm gần hết màn hình */
+    display: flex;
+    justify-content: center; /* Căn giữa ngang */
+    align-items: center; /* Căn giữa dọc */
+    text-align: center;
+    color: var(--hero-text-color);
+}
+
+.hero-content {
+    /* Không cần background-color vì ảnh đã đủ tối/nền nã */
+    padding: 40px;
+}
+
+.hero-content h1 {
+    font-family: 'Times New Roman', serif; /* Dùng font Serif cho kiểu nghiêng cổ điển */
+    font-size: 4em;
+    margin-bottom: 40px;
+    font-style: italic; /* **Tạo kiểu chữ nghiêng** */
+    font-weight: 300;
+}
+
+/* --- Nút SHOP NOW --- */
+.btn-shop {
+    background-color: rgba(255, 255, 255, 0.2); /* Nền mờ nhạt để thấy rõ nút */
+    color: var(--hero-text-color);
+    border: 1px solid var(--hero-text-color); /* **Viền trắng mỏng** */
+    text-decoration: none;
+    padding: 12px 35px;
+    font-size: 0.9em;
+    transition: background-color 0.3s, color 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-shop:hover {
+    background-color: rgba(255, 255, 255, 0.4); /* Nền mờ hơn khi hover */
+    color: var(--text-dark); /* Đổi màu chữ khi hover (tuỳ chọn) */
+}
+
+/* --- New Arrivals Section --- */
+#new-arrivals {
+    padding: 80px 0;
+    text-align: center;
+    background-color: var(--background-light); /* Dùng màu trắng hoặc kem nhạt */
+}
+
+/* --- Tiêu đề và Mô tả --- */
+.section-header {
+    max-width: 700px;
+    margin: 0 auto 50px auto;
+}
+
+.section-header h2 {
+    font-size: 2.2em;
+    font-weight: 500;
+    margin: 10px 0;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dark);
+}
+
+.section-header p {
+    font-size: 0.95em;
+    color: #666;
+    line-height: 1.5;
+    margin-top: 20px;
+}
+
+.separator {
+    border: none;
+    border-top: 1px solid #333;
+    width: 60px;
+    margin: 0 auto;
+}
+
+/* --- Chi tiết Sản phẩm --- */
+/* --- Lưới Sản phẩm --- */
+.product-grid {
+    /* THAY THẾ: 
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap; 
+    
+    BẰNG ĐOẠN DƯỚI ĐÂY:
+    */
+    display: flex; 
+    /* Bắt buộc các sản phẩm phải nằm trên một hàng, không xuống dòng */
+    flex-wrap: nowrap; 
+    /* Cho phép cuộn ngang khi nội dung vượt quá */
+    overflow-x: auto; 
+    /* Ẩn thanh cuộn mặc định (tùy chọn) */
+    /* -ms-overflow-style: none; /* IE and Edge */
+    /* scrollbar-width: none;  /* Firefox */
+    
+    /* Thêm khoảng cách ở hai bên nếu cần */
+    padding-bottom: 20px; 
+    padding-left: 2.5%; /* Khoảng cách để sản phẩm bắt đầu không bị dính vào cạnh trái */
+    padding-right: 2.5%; /* Khoảng cách ở cạnh phải */
+}
+
+/* Ẩn thanh cuộn (cho Chrome/Safari) */
+.product-grid::-webkit-scrollbar {
+    display: none;
+}
+
+/* Điều chỉnh kích thước từng sản phẩm */
+.product-item {
+    /* Đảm bảo mỗi sản phẩm có kích thước cố định, không co dãn */
+    flex: 0 0 280px; /* KHÔNG co (0), KHÔNG dãn (0), chiều rộng cơ sở là 280px */
+    min-width: 250px; 
+    margin-right: 20px; /* Khoảng cách giữa các sản phẩm */
+    text-align: center;
+}
+/* Giá */
+.product-price {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--text-dark); /* Màu chữ đậm */
+    margin: 5px 0;
+}
+
+/* Rating (Đánh giá sao) */
+.product-rating {
+    margin: 5px 0 3px 0;
+}
+
+.product-rating .star {
+    color: #FFC107; /* Màu vàng cam cho sao */
+    font-size: 1.1em;
+    line-height: 1;
+}
+
+/* Lượt bán */
+.product-sold {
+    font-size: 0.85em;
+    color: #888;
+    margin-bottom: 15px;
+}
+
+/* Nút Mua ngay */
+.btn-buy {
+    background-color: #5A3F3F; /* Màu nâu đậm như trong ảnh */
+    color: var(--text-light);
+    border: none;
+    width: 90%;
+    padding: 12px 0;
+    font-size: 1em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px auto; /* Căn giữa nút */
+}
+
+.btn-buy:hover {
+    background-color: #705353; /* Màu đậm hơn khi hover */
+}
+
+.cart-icon-small {
+    margin-right: 8px;
+    font-size: 1.1em;
+}
+
+/* Điều chỉnh lại khoảng cách tên sản phẩm */
+.product-name {
+    padding: 10px 0 5px 0; /* Giảm khoảng cách phía dưới */
+    font-weight: normal; /* Tên sản phẩm không quá đậm */
+}
+.container2{
+    display: grid;
+}
+/* --- Nút "Shop All" --- */
+.btn-shop-all {
+    display: inline-block; /* Để có thể thiết lập padding và margin */
+    background-color: #B08968; /* Màu nâu kem, khớp với header */
+    color: var(--text-light); /* Chữ màu trắng */
+    text-decoration: none;
+    padding: 15px 40px;
+    margin-top: 50px; /* Khoảng cách từ lưới sản phẩm */
+    border-radius: 5px; /* Bo góc nhẹ */
+    font-size: 1.1em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-shop-all:hover {
+    background-color: #A07B5F; /* Đậm hơn một chút khi hover */
+    color: var(--text-light); /* Giữ nguyên màu chữ hoặc thay đổi nếu muốn */
+}
+/* --- Hình ảnh toàn chiều rộng (Full-width Image) --- */
+.full-width-image {
+    width: 100%; /* Đảm bảo div chiếm toàn bộ chiều rộng của container */
+    margin-top: 80px; /* Khoảng cách từ nút "Shop All" */
+    overflow: hidden; /* Đảm bảo hình ảnh không tràn ra ngoài nếu có */
+}
+
+.full-width-image img {
+    width: 100%; /* Hình ảnh chiếm toàn bộ chiều rộng của div cha */
+    height: auto; /* Chiều cao tự động để giữ tỉ lệ ảnh */
+    display: block; /* Loại bỏ khoảng trắng dưới ảnh */
+}
+
+/* --- Testimonials Section (Bình luận) --- */
+#testimonials {
+    /* Dùng màu nâu kem từ header */
+    background-color: var(--header-bg-color); 
+    padding: 100px 0;
+    text-align: center;
+    color: var(--text-color); /* Chữ màu trắng */
+}
+
+.testimonial-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    align-items: flex-start; /* Giữ nội dung căn trên */
+    /* Bỏ align-items: center; của .container chung để nó không can thiệp vào Testimonial grid */
+}
+
+.testimonial-item {
+    flex: 1; /* Chia đều không gian cho 3 cột */
+    padding: 0 15px;
+    font-size: 1.1em;
+}
+
+.quote {
+    font-style: italic;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.author {
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9em;
+}
+
+/* --- Contact/Footer Section --- */
+#contact-footer {
+    background-color: #F8F4F0; /* Màu nền kem nhạt */
+    padding: 100px 0;
+}
+
+.contact-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 80px;
+}
+
+/* --- Cột Trái: Thông tin --- */
+.contact-info {
+    flex: 1;
+    max-width: 400px;
+    padding-right: 0px;
+    padding-left: 40px;
+    display: flex;
+    flex-direction: column; /* Xếp nội dung theo chiều dọc */
+    justify-content: center;
+    order: 1;
+}
+
+.contact-title-main {
+    font-size: 1.8em;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+}
+
+.contact-title-sub {
+    font-size: 2.2em;
+    color: #5A3F3F; /* Màu nâu đậm */
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.contact-separator {
+    border: none;
+    border-top: 1px solid #333;
+    width: 50px;
+    margin: 0 0 40px 0;
+}
+
+.footer-links {
+    list-style: none;
+    margin-bottom: 40px;
+    line-height: 2.5;
+}
+
+.footer-links a {
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 1.1em;
+    opacity: 0.8;
+}
+
+.customer-service {
+    font-size: 1em;
+    color: var(--text-dark);
+}
+
+.customer-service a {
+    color: #5A3F3F; /* Màu nâu đậm cho số điện thoại */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* --- Cột Phải: Biểu mẫu --- */
+.contact-form-wrapper {
+    flex: 1;
+    order: 2;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 500px;
+}
+
+.contact-form label {
+    font-size: 1em;
+    margin-top: 20px;
+    margin-bottom: 5px;
+    color: var(--text-dark);
+}
+
+.contact-form label span {
+    color: #E74C3C; /* Màu đỏ cho dấu * bắt buộc */
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="tel"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Nút Submit */
+.btn-submit {
+    background-color: #B08968; /* Màu nâu kem */
+    color: var(--text-light);
+    border: none;
+    padding: 15px 30px;
+    margin-top: 30px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    align-self: center; /* Đảm bảo nút không chiếm hết chiều rộng */
+    transition: background-color 0.3s;
+    
+}
+
+.btn-submit:hover {
+    background-color: #A07B5F;
+}
